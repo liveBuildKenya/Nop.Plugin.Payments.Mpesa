@@ -1,0 +1,11 @@
+{
+  "Group": "Payment methods",
+  "FriendlyName": "Payment Fabric",
+  "SystemName": "Payments.PaymentFabric",
+  "Version": "1.00.0",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "Workspace Technologies Ltd",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Payments.PaymentFabric.dll",
+  "Description": "This plugin allows you to manage payment transactions with Payment Fabric"
+}
