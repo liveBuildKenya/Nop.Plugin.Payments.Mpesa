@@ -1,11 +1,11 @@
 {
   "Group": "Payment methods",
-  "FriendlyName": "Payment Fabric",
-  "SystemName": "Payments.PaymentFabric",
+  "FriendlyName": "M-Pesa",
+  "SystemName": "Payments.Mpesa",
   "Version": "1.00.0",
   "SupportedVersions": [ "5.00" ],
   "Author": "Workspace Technologies Ltd",
   "DisplayOrder": 1,
-  "FileName": "Nop.Plugin.Payments.PaymentFabric.dll",
-  "Description": "This plugin allows you to manage payment transactions with Payment Fabric"
+  "FileName": "Nop.Plugin.Payments.Mpesa.dll",
+  "Description": "This plugin allows you to manage payment transactions with Mpesa"
 }
