@@ -16,7 +16,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="$(SolutionDir)\Presentation\Nop.Web\Nop.Web.csproj" />
-    <ProjectReference Include="..\..\mpesa.gate\Mpesa.Gate.csproj" />
+    <ProjectReference Include="..\..\Libraries\Mpesa.Gate\Mpesa.Gate.csproj" />
     <ClearPluginAssemblies Include="$(SolutionDir)\Build\ClearPluginAssemblies.proj" />
   </ItemGroup>
   <ItemGroup>
