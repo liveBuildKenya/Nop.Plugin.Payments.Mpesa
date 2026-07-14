@@ -22,7 +22,7 @@ namespace Nop.Plugin.Payments.Mpesa
     /// <summary>
     /// Represents the Mpesa plugin
     /// </summary>
-    public class MpesaPlugin : BasePlugin, IPaymentMethod, IWidgetPlugin
+    public class MpesaPlugin : BasePlugin, IPaymentMethod
     {
         #region Fields
 
@@ -188,20 +188,6 @@ namespace Nop.Plugin.Payments.Mpesa
         }
 
         public Task<VoidPaymentResult> VoidAsync(VoidPaymentRequest voidPaymentRequest)
-        {
-            throw new NotImplementedException();
-        }
-
-        #endregion
-
-        #region Widget Methods
-
-        public Type GetWidgetViewComponent(string widgetZone)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<IList<string>> GetWidgetZonesAsync()
         {
             throw new NotImplementedException();
         }
