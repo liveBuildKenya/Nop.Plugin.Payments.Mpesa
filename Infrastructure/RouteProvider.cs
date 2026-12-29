@@ -21,6 +21,11 @@ namespace Nop.Plugin.Payments.Mpesa.Infrastructure
             endpointRouteBuilder.MapControllerRoute(name: MpesaDefaults.Route.Webhook,
                 pattern: "MpesaWebhook",
                 defaults: new { controller = "MpesaWebhook", action = "Index" });
+
+            endpointRouteBuilder.MapControllerRoute(
+                name: MpesaDefaults.Route.PasskeyExchange,
+                pattern: "mpesa/passkey/exchange",
+                defaults: new { controller = "MpesaPasskey", action = "Exchange" });
         }
     }
 }

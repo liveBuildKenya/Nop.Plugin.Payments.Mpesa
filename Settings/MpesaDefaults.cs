@@ -9,6 +9,8 @@
             public static string Configuration = "Plugin.Payments.Mpesa.Configure";
 
             public static string Webhook = "Plugin.Payments.Mpesa.Webhook";
+
+            public static string PasskeyExchange = "Plugin.Payments.Mpesa.PasskeyExchange";
         }
     }
 }

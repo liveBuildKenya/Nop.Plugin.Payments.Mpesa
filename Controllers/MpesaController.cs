@@ -9,6 +9,7 @@ using Nop.Services.Security;
 using Nop.Web.Framework;
 using Nop.Web.Framework.Controllers;
 using Nop.Web.Framework.Mvc.Filters;
+using System.Text;
 
 namespace Nop.Plugin.Payments.Mpesa.Controllers
 {
@@ -65,7 +66,12 @@ namespace Nop.Plugin.Payments.Mpesa.Controllers
                 ConsumerKey = oAuthModel.ConsumerKey,
                 ConsumerSecret = oAuthModel.ConsumerSecret,
                 WebhookUrl = loadedSettings.Settings.WebhookUrl,
-                Passkey = passkey
+                Passkey = passkey,
+                PulsePasskeyUrl = loadedSettings.Settings.PulsePasskeyUrl,
+                PulsePasskeyStoreKey = loadedSettings.Settings.PulsePasskeyStoreKey,
+                PulsePasskeyClientId = loadedSettings.Settings.PulsePasskeyClientId,
+                PulsePasskeyClientSecret = _encryptionService.DecryptText(loadedSettings.Settings.PulsePasskeyClientSecret),
+                PulsePasskeySigningSecret = _encryptionService.DecryptText(loadedSettings.Settings.PulsePasskeySigningSecret)
             };
 
             return View("~/Plugins/Payments.Mpesa/Views/Admin/Configure.cshtml", model);
@@ -78,6 +84,28 @@ namespace Nop.Plugin.Payments.Mpesa.Controllers
             if (!ModelState.IsValid)
                 return await Configure();
 
+            var passkeyLinkConfigured = !string.IsNullOrWhiteSpace(configurationModel.PulsePasskeyUrl)
+                || !string.IsNullOrWhiteSpace(configurationModel.PulsePasskeyStoreKey)
+                || !string.IsNullOrWhiteSpace(configurationModel.PulsePasskeyClientId)
+                || !string.IsNullOrWhiteSpace(configurationModel.PulsePasskeyClientSecret)
+                || !string.IsNullOrWhiteSpace(configurationModel.PulsePasskeySigningSecret);
+            if (passkeyLinkConfigured)
+            {
+                if (!Uri.TryCreate(configurationModel.PulsePasskeyUrl, UriKind.Absolute, out var pulseUri)
+                    || pulseUri.Scheme != Uri.UriSchemeHttps)
+                    ModelState.AddModelError(nameof(configurationModel.PulsePasskeyUrl), "Enter the HTTPS Pulse /account-link URL.");
+                if (string.IsNullOrWhiteSpace(configurationModel.PulsePasskeyStoreKey))
+                    ModelState.AddModelError(nameof(configurationModel.PulsePasskeyStoreKey), "Pulse store key is required.");
+                if (string.IsNullOrWhiteSpace(configurationModel.PulsePasskeyClientId))
+                    ModelState.AddModelError(nameof(configurationModel.PulsePasskeyClientId), "Pulse client ID is required.");
+                if (Encoding.UTF8.GetByteCount(configurationModel.PulsePasskeyClientSecret ?? string.Empty) < 32)
+                    ModelState.AddModelError(nameof(configurationModel.PulsePasskeyClientSecret), "Pulse client secret must be at least 32 bytes.");
+                if (Encoding.UTF8.GetByteCount(configurationModel.PulsePasskeySigningSecret ?? string.Empty) < 32)
+                    ModelState.AddModelError(nameof(configurationModel.PulsePasskeySigningSecret), "Pulse signing secret must be at least 32 bytes.");
+
+                if (!ModelState.IsValid)
+                    return await Configure();
+            }
             var loadedSettings = await _mpesaSettingService.LoadSettingsAsync();
 
             var oAuthModel = new OAuthModel
@@ -88,6 +116,8 @@ namespace Nop.Plugin.Payments.Mpesa.Controllers
 
             var keySecret = _encryptionService.EncryptText(JsonConvert.SerializeObject(oAuthModel));
             var passkey = _encryptionService.EncryptText(configurationModel.Passkey);
+            var pulsePasskeySigningSecret = _encryptionService.EncryptText(configurationModel.PulsePasskeySigningSecret);
+            var pulsePasskeyClientSecret = _encryptionService.EncryptText(configurationModel.PulsePasskeyClientSecret);
 
             loadedSettings.Settings.UseSandbox = configurationModel.UseSandbox;
             loadedSettings.Settings.AdditionalFee = configurationModel.AdditionalFee;
@@ -96,6 +126,11 @@ namespace Nop.Plugin.Payments.Mpesa.Controllers
             loadedSettings.Settings.KeySecret = keySecret;
             loadedSettings.Settings.Passkey = passkey;
             loadedSettings.Settings.WebhookUrl = configurationModel.WebhookUrl;
+            loadedSettings.Settings.PulsePasskeyUrl = configurationModel.PulsePasskeyUrl?.Trim();
+            loadedSettings.Settings.PulsePasskeyStoreKey = configurationModel.PulsePasskeyStoreKey?.Trim();
+            loadedSettings.Settings.PulsePasskeyClientId = configurationModel.PulsePasskeyClientId?.Trim();
+            loadedSettings.Settings.PulsePasskeyClientSecret = pulsePasskeyClientSecret;
+            loadedSettings.Settings.PulsePasskeySigningSecret = pulsePasskeySigningSecret;
 
             if (configurationModel.UseSandbox)
                 loadedSettings.Settings.ServiceBaseUrl = SystemEnvironmentUrl.Sandbox;
@@ -110,6 +145,11 @@ namespace Nop.Plugin.Payments.Mpesa.Controllers
             await _mpesaSettingService.SaveSettingAsync(loadedSettings.Settings, setting => setting.KeySecret, loadedSettings.StoreId);
             await _mpesaSettingService.SaveSettingAsync(loadedSettings.Settings, setting => setting.Passkey, loadedSettings.StoreId);
             await _mpesaSettingService.SaveSettingAsync(loadedSettings.Settings, setting => setting.WebhookUrl, loadedSettings.StoreId);
+            await _mpesaSettingService.SaveSettingAsync(loadedSettings.Settings, setting => setting.PulsePasskeyUrl, loadedSettings.StoreId);
+            await _mpesaSettingService.SaveSettingAsync(loadedSettings.Settings, setting => setting.PulsePasskeyStoreKey, loadedSettings.StoreId);
+            await _mpesaSettingService.SaveSettingAsync(loadedSettings.Settings, setting => setting.PulsePasskeyClientId, loadedSettings.StoreId);
+            await _mpesaSettingService.SaveSettingAsync(loadedSettings.Settings, setting => setting.PulsePasskeyClientSecret, loadedSettings.StoreId);
+            await _mpesaSettingService.SaveSettingAsync(loadedSettings.Settings, setting => setting.PulsePasskeySigningSecret, loadedSettings.StoreId);
             await _settingService.ClearCacheAsync();
 
             return RedirectToAction("Configure");
@@ -118,3 +158,5 @@ namespace Nop.Plugin.Payments.Mpesa.Controllers
         #endregion
     }
 }
+
+

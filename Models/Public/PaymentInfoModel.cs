@@ -9,5 +9,7 @@
         /// Gets or sets the customer payment number
         /// </summary>
         public string CustomerPaymentNumber { get; set; }
+
+        public string PulsePasskeyLink { get; set; }
     }
 }

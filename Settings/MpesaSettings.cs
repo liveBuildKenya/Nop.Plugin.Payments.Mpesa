@@ -46,6 +46,31 @@ namespace Nop.Plugin.Payments.Mpesa.Settings
         /// Gets or sets the passkey
         /// </summary>
         public string Passkey { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Pulse passkey account-linking URL.
+        /// </summary>
+        public string PulsePasskeyUrl { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Pulse store key.
+        /// </summary>
+        public string PulsePasskeyStoreKey { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Pulse client identifier used for the server-side exchange.
+        /// </summary>
+        public string PulsePasskeyClientId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the encrypted Pulse client secret used for the server-side exchange.
+        /// </summary>
+        public string PulsePasskeyClientSecret { get; set; }
+
+        /// <summary>
+        /// Gets or sets the shared secret used to sign passkey account-linking requests.
+        /// </summary>
+        public string PulsePasskeySigningSecret { get; set; }
     }
 }
 

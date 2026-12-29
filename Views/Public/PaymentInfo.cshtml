@@ -1,12 +1,23 @@
-@model PaymentInfoModel
-
+﻿@model PaymentInfoModel
 
 <div class="form-group row">
     <div class="col-md-3">
         <nop-label asp-for="CustomerPaymentNumber" />
     </div>
     <div class="col-md-9">
-        <nop-editor asp-for="CustomerPaymentNumber" placeholder="@T("PhoneVerification.Placeholder")"/>
+        <nop-editor asp-for="CustomerPaymentNumber" placeholder="@T("PhoneVerification.Placeholder")" />
         <span asp-validation-for="CustomerPaymentNumber"></span>
     </div>
 </div>
+
+@if (!string.IsNullOrWhiteSpace(Model.PulsePasskeyLink))
+{
+    <div class="form-group row">
+        <div class="col-md-9 offset-md-3">
+            <a href="@Model.PulsePasskeyLink" target="_blank" rel="noopener noreferrer" class="btn btn-info">
+                Link your Pulse passkey account
+            </a>
+            <p class="mt-2">Pulse will open in a new window to resolve your account-link request.</p>
+        </div>
+    </div>
+}

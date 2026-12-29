@@ -1,4 +1,4 @@
-@model ConfigurationModel
+﻿@model ConfigurationModel
 
 @{
     Layout = "_ConfigurePlugin";
@@ -80,6 +80,52 @@
                         <span asp-validation-for="WebhookUrl"></span>
                     </div>
                 </div>
+                <p>Pulse exchange endpoint: https://{store-origin}/mpesa/passkey/exchange. Use the Pulse /account-link URL, the same store key, client credentials, and signing secret configured in Pulse.</p>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="PulsePasskeyUrl" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="PulsePasskeyUrl" />
+                        <span asp-validation-for="PulsePasskeyUrl"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="PulsePasskeySigningSecret" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="PulsePasskeySigningSecret" />
+                        <span asp-validation-for="PulsePasskeySigningSecret"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="PulsePasskeyStoreKey" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="PulsePasskeyStoreKey" />
+                        <span asp-validation-for="PulsePasskeyStoreKey"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="PulsePasskeyClientId" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="PulsePasskeyClientId" />
+                        <span asp-validation-for="PulsePasskeyClientId"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="PulsePasskeyClientSecret" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="PulsePasskeyClientSecret" />
+                        <span asp-validation-for="PulsePasskeyClientSecret"></span>
+                    </div>
+                </div>
                 <div class="form-group row">
                     <div class="col-md-9 offset-md-3">
                         <button type="submit" name="save" class="btn btn-primary">@T("Admin.Common.Save")</button>
@@ -89,3 +135,5 @@
         </div>
     </div>
 </form>
+
+

@@ -28,6 +28,7 @@ namespace Nop.Plugin.Payments.Mpesa.Infrastructure
         {
             services.AddMpesaServices();
             services.AddTransient<IMpesaSettingService, MpesaSettingService>();
+            services.AddScoped<PasskeyLinkHandoffService>();
         }
 
         #endregion

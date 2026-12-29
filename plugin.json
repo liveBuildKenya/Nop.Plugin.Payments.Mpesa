@@ -1,9 +1,9 @@
-{
+﻿{
   "Group": "Payment methods",
   "FriendlyName": "M-Pesa",
   "SystemName": "Payments.Mpesa",
-  "Version": "1.00.0",
-  "SupportedVersions": [ "5.00" ],
+  "Version": "5.10.1",
+  "SupportedVersions": [ "5.10" ],
   "Author": "Workspace Technologies Ltd",
   "DisplayOrder": 1,
   "FileName": "Nop.Plugin.Payments.Mpesa.dll",
